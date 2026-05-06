@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="StageFlow" />
+  <title>StageFlow v1</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Recurring Operations OS</p>
+        <h1>StageFlow</h1>
+        <p class="subtitle">Mobile-first checklists for recurring theater, camp, and event workflows.</p>
+      </div>
+      <button id="installBtn" class="ghost hidden">Install</button>
+    </header>
+
+    <nav class="tabs" aria-label="Primary">
+      <button class="tab active" data-tab="today">Today</button>
+      <button class="tab" data-tab="templates">Templates</button>
+      <button class="tab" data-tab="calendar">Views</button>
+      <button class="tab" data-tab="people">People</button>
+      <button class="tab" data-tab="settings">Data</button>
+    </nav>
+
+    <main>
+      <section id="today" class="panel active">
+        <div class="card hero-card">
+          <div>
+            <p class="kicker">Now</p>
+            <h2>What needs attention?</h2>
+          </div>
+          <div class="score">
+            <strong id="openCount">0</strong>
+            <span>open</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <h2>Add task</h2>
+            <button id="quickSeedBtn" class="small">Load demo</button>
+          </div>
+          <div class="stack">
+            <input id="taskTitle" placeholder="Task title" />
+            <select id="taskOwner">
+              <option value="Katz">Katz</option>
+              <option value="Morgan">Morgan</option>
+              <option value="EG">EG</option>
+              <option value="Team">Team</option>
+            </select>
+            <select id="taskCycle">
+              <option value="Today">Today</option>
+              <option value="This Week">This Week</option>
+              <option value="This Month">This Month</option>
+              <option value="Annual">Annual</option>
+            </select>
+            <input id="taskDue" type="date" />
+            <button id="addTaskBtn" class="primary">Add Task</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <h2>Checklist</h2>
+            <select id="filterOwner" class="mini-select">
+              <option value="All">All</option>
+              <option value="Katz">Katz</option>
+              <option value="Morgan">Morgan</option>
+              <option value="EG">EG</option>
+              <option value="Team">Team</option>
+            </select>
+          </div>
+          <div id="taskList" class="task-list"></div>
+        </div>
+      </section>
+
+      <section id="templates" class="panel">
+        <div class="card">
+          <p class="kicker">Reusable operations</p>
+          <h2>Recurring Templates</h2>
+          <p class="muted">Tap a template to add its tasks to the active checklist.</p>
+        </div>
+        <div id="templateList" class="template-list"></div>
+      </section>
+
+      <section id="calendar" class="panel">
+        <div class="card">
+          <p class="kicker">Hierarchy</p>
+          <h2>Views</h2>
+          <p class="muted">Same tasks, different zoom levels. This solves “too much whole-year visibility.”</p>
+        </div>
+        <div class="segmented">
+          <button class="view-btn active" data-view="day">Day</button>
+          <button class="view-btn" data-view="week">Week</button>
+          <button class="view-btn" data-view="month">Month</button>
+          <button class="view-btn" data-view="year">Year</button>
+        </div>
+        <div id="viewOutput" class="card"></div>
+      </section>
+
+      <section id="people" class="panel">
+        <div class="card">
+          <p class="kicker">Shared clarity</p>
+          <h2>People</h2>
+          <p class="muted">Each person gets a clear slice of the work without losing the whole picture.</p>
+        </div>
+        <div id="peopleList"></div>
+      </section>
+
+      <section id="settings" class="panel">
+        <div class="card">
+          <p class="kicker">Backup</p>
+          <h2>Data</h2>
+          <p class="muted">Everything saves locally on this device for now.</p>
+          <div class="button-grid">
+            <button id="exportBtn" class="primary">Export JSON</button>
+            <label class="ghost file-btn" for="importFile">Import JSON</label>
+            <input id="importFile" type="file" accept="application/json" hidden />
+            <button id="resetBtn" class="danger">Reset Demo</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>v1 Scope</h2>
+          <ul class="scope">
+            <li>Recurring templates</li>
+            <li>Mobile checklist</li>
+            <li>Assignments</li>
+            <li>Multi-level views</li>
+            <li>Local persistence</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
